@@ -1,0 +1,2 @@
+This is a test attachment for the E2E popup test.
+Created by automated test.

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <rect width="1600" height="900" fill="#1e293b"/>
+  <circle cx="400" cy="260" r="180" fill="#38bdf8"/>
+  <rect x="760" y="180" width="560" height="240" rx="40" fill="#f59e0b"/>
+  <text x="800" y="650" fill="#ffffff" font-family="Arial, sans-serif" font-size="72" font-weight="700">EduScore Upload Smoke Test</text>
+</svg>
