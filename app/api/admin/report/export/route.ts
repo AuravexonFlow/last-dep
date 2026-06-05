@@ -453,7 +453,7 @@ export async function GET(request: Request) {
   const output = await zip.generateAsync({ type: 'uint8array', compression: 'DEFLATE' });
   const fileName = `report-${school.slug}-${new Date().toISOString().slice(0, 10)}.docx`;
 
-  return new Response(output, {
+  return new Response(Buffer.from(output), {
     headers: {
       'Content-Type': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
       'Content-Disposition': `attachment; filename="${fileName}"`,
