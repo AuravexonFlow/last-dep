@@ -7,8 +7,8 @@ test('aggregateTimeseriesForPerspective calculates score and completion for desc
   const series = aggregateTimeseriesForPerspective(
     2,
     [
-      { perspective: 3, date: '2026-01-05T12:00:00Z' },
-      { perspective: 7, date: '2026-01-15T12:00:00Z' },
+      { perspective: 3, date: '2026-01-05T12:00:00Z', id: 1 },
+      { perspective: 7, date: '2026-01-15T12:00:00Z', id: 2 },
     ],
     'year',
     false,
@@ -26,8 +26,8 @@ test('aggregateTimeseriesForPerspective includes incomplete perspectives in the 
   const series = aggregateTimeseriesForPerspective(
     2,
     [
-      { perspective: 3, date: '2026-01-05T12:00:00Z' },
-      { perspective: 7, date: '2026-01-15T12:00:00Z' },
+      { perspective: 3, date: '2026-01-05T12:00:00Z', id: 1 },
+      { perspective: 7, date: '2026-01-15T12:00:00Z', id: 2 },
     ],
     'year',
     true,

@@ -106,7 +106,8 @@ export async function PATCH(request: Request) {
   const body = (await request.json().catch(() => null)) as SidebarAssignmentBody | null;
   if (!body) return NextResponse.json({ error: 'Invalid payload' }, { status: 400 });
 
-  const target = resolveAccountByEmail(body.email) || (body.userId ? Object.values(seededRoleMap).find((entry) => entry.id === body.userId) : null);
+  const fallbackEntry = body.userId ? Object.values(seededRoleMap).find((entry) => entry.id === body.userId) : undefined;
+  const target = resolveAccountByEmail(body.email) || (fallbackEntry ? { email: '', userId: fallbackEntry.id, role: fallbackEntry.role } : null);
   if (!target) {
     return NextResponse.json({ error: 'Unknown account' }, { status: 404 });
   }

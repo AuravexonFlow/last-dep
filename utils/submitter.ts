@@ -24,7 +24,7 @@ export function canonicalSubmitterRole(user: { email?: string; app_metadata?: an
   const email = (user.email || '').toLowerCase();
   if (email && seededRoleMap[email]) return seededRoleMap[email].role;
   // Try app_metadata roles
-  const roles = (user.app_metadata && user.app_metadata.roles) || (user['roles'] || []);
+  const roles = (user.app_metadata && user.app_metadata.roles) || (user as any)['roles'] || [];
   if (Array.isArray(roles) && roles.length) return String(roles[0]);
   return null;
 }
